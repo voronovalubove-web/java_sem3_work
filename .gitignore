@@ -1,0 +1,17 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+.aiforopenide/
+
+# Compiled files
+out/
+build/
+*.class
+
+# Practice 4 (not part of the three submitted practices)
+src/p4/
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.log

@@ -35,7 +35,7 @@ abstract class Equation {
     public int hashCode() {return Objects.hash(name);    }
 }
 
-// Производный класс 1: линейное уравнение b*x + c = 0
+//линейное уравнение b*x + c = 0
 class LinearEquation extends Equation {
     private int b;
     private int c;
@@ -81,7 +81,7 @@ class LinearEquation extends Equation {
     public int hashCode() {return Objects.hash(super.hashCode(), b, c);}
 }
 
-// Производный класс 2: квадратное уравнение a*x^2 + b*x + c = 0
+//квадратное уравнение a*x^2 + b*x + c = 0
 class QuadraticEquation extends Equation {
     private int a;
     private int b;
@@ -145,11 +145,11 @@ class QuadraticEquation extends Equation {
 
 public class Task3 {
     public static void main(String[] args) {
-        // Пункт 7: переменная родительского типа
+        //переменная родительского типа
         Equation singleEq = new QuadraticEquation("Квадратное 1", 1, -5, 6);
         System.out.println("Переменная родительского типа: " + singleEq.solveInfo());
 
-        // Пункт 7: массив родительского типа с объектами наследников
+        // массив родительского типа с объектами наследников
         Equation[] equations = {
                 singleEq,
                 new LinearEquation("Линейное 1", 2, -6),
@@ -157,19 +157,19 @@ public class Task3 {
                 new QuadraticEquation("Квадратное 3", 1, 1, 5)
         };
 
-        // Пункт 8: обработка массива одним циклом (полиморфизм)
+        //обработка массива одним циклом (полиморфизм)
         System.out.println("\n--- Полиморфная обработка массива ---");
         for (Equation eq : equations) {
             System.out.println(eq.solveInfo());
         }
 
-        // Пункт 9: демонстрация toString()
+        //демонстрация toString()
         System.out.println("\n--- Демонстрация toString() ---");
         for (Equation eq : equations) {
             System.out.println(eq);
         }
 
-        // Пункт 9: демонстрация equals() и hashCode()
+        //демонстрация equals() и hashCode()
         System.out.println("\n--- Демонстрация equals() и hashCode() ---");
         Equation copyEq = new QuadraticEquation("Квадратное 1", 1, -5, 6);
         Equation otherEq = new LinearEquation("Линейное 1", 2, -6);
